@@ -9,4 +9,4 @@ developers_bp = Blueprint('developers_bp', __name__, template_folder='../templat
 @developers_bp.route('/')
 def main():
     return render_template("developers.html",
-                           title='Komi Hub')
+                           title='Коми Шӧрин')

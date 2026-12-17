@@ -14,5 +14,5 @@ def index():
     items = db_sess.query(UrlIndex).order_by(UrlIndex.id).all()
 
     return render_template("index.html",
-                           title='Komi Hub',
+                           title='Коми Шӧрин',
                            items=items)

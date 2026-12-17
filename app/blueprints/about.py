@@ -9,4 +9,4 @@ about_bp = Blueprint('about', __name__, template_folder='../templates', static_f
 @about_bp.route('/')
 def main():
     return render_template("about.html",
-                           title='Komi Hub')
+                           title='Коми Шӧрин')
