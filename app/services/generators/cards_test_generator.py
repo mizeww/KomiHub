@@ -1,24 +1,48 @@
 from random import sample
+
 from sqlalchemy.orm import Session
+
 from app.models.words import Word
 from app.services.generators.basic_classes import Card
-import re
+from app.services.translate_service import parse_list_field, split_komi_variants
 
-N_WORDS = 12460 # Предположительное число слов
+
+def _komi_field(translate: str | None, fallback: str) -> str:
+    """Собирает все komi-варианты перевода через '; ', очищенные от нумерации."""
+    items = parse_list_field(translate or '')
+    variants: list[str] = []
+    for item in items:
+        variants.extend(split_komi_variants(item))
+    return '; '.join(variants) if variants else fallback
+
 
 def generate_card_test(n: int, db_sess: Session):
-    unique_word_list = sample(range(1, N_WORDS + 1), n)
+    word_ids = [row[0] for row in db_sess.query(Word.id).all()]
+    if not word_ids or n <= 0:
+        return
+
+    unique_word_list = sample(word_ids, min(n, len(word_ids)))
 
     for word_id in unique_word_list:
-        parse = db_sess.query(Word).filter_by(id=word_id).first()
+        parse = db_sess.get(Word, word_id)
+        if parse is None:
+            continue
 
-        list_kom_words = re.findall(r'[^\[\]\,\']+', parse.translate, re.IGNORECASE)
+        word_kom = _komi_field(parse.translate, parse.value)
 
-        card = Card(word_kom=list_kom_words[0],
-                    word_rus=parse.value,
-                    suffix=parse.suffix,
-                    examples=parse.example,
-                    id=word_id,
-                    image=parse.image_url)
+        translations = parse_list_field(parse.translate)
+        examples = parse_list_field(parse.example)
+
+        card = Card(
+            id=word_id,
+            word_kom=word_kom,
+            word_rus=parse.value,
+            part_of_speech=parse.part_of_speech or '',
+            suffix=parse.suffix or '',
+            translations=translations,
+            examples=examples,
+            image=parse.image_url or '',
+            audio=parse.audio_url or '',
+        )
 
         yield card

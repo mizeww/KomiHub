@@ -49,14 +49,17 @@ def login():
     form = LoginForm()
     if form.validate_on_submit():
         db_sess = db_session.create_session()
-        user = db_sess.query(User).filter(User.email == form.email.data).first()
-        if user and user.check_password(form.password.data):
-            login_user(user, remember=form.remember_me.data)
-            return redirect("/")
+        try:
+            user = db_sess.query(User).filter(User.email == form.email.data).first()
+            if user and user.check_password(form.password.data):
+                login_user(user, remember=form.remember_me.data)
+                return redirect("/")
 
-        return render_template('login.html',
-                               message="Неправильный логин или пароль",
-                               form=form)
+            return render_template('login.html',
+                                   message="Неправильный логин или пароль",
+                                   form=form)
+        finally:
+            db_sess.close()
 
     return render_template('login.html', title='Авторизация',
                            form=form)
@@ -79,7 +82,7 @@ def change_password():
             user = db_sess.query(User).filter(User.id == current_user.id).first()
 
             # Проверяем правильность текущего пароля
-            if not user.check_password(form.old_password.data):
+            if user is None or not user.check_password(form.old_password.data):
                 message = "Неверный текущий пароль"
             else:
                 # Хешируем и устанавливаем новый пароль
@@ -103,7 +106,4 @@ def change_password():
 @login_required
 def logout():
     logout_user()
-    db_sess = db_session.create_session()
-    db_sess.close()
-
     return redirect("/")

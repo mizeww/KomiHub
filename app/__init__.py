@@ -74,7 +74,6 @@ def create_app(config_class=DevelopmentConfig):
 
     # Создание папки instance, если её нет
     with app.app_context():
-        import os
-        os.makedirs('instance', exist_ok=True)
+        makedirs(instance_dir, exist_ok=True)
 
     return app

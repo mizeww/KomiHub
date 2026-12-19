@@ -34,8 +34,8 @@ def upload_avatar():
     if file.filename == '':
         return jsonify({'success': False, 'error': 'Файл не выбран'}), 400
 
-    if file:
-        ext = os.path.splitext(file.filename)[1]
+    if file and allowed_file(file.filename):
+        ext = os.path.splitext(file.filename)[1].lower()
         filename = secure_filename(f"user_{current_user.id}{ext}")
 
         avatar_dir = os.path.join(current_app.root_path, 'static', 'avatars')
@@ -45,7 +45,7 @@ def upload_avatar():
         upload_path = os.path.join(avatar_dir, filename)
 
         # ГАРАНТИРОВАННАЯ ИНИЦИАЛИЗАЦИЯ: объявляем переменную ДО блока сохранения и работы с БД
-        db_avatar_path = f"static/avatars/{filename}"
+        db_avatar_path = f"/static/avatars/{filename}"
 
         try:
             # 1. Сохраняем физический файл на диск
@@ -62,7 +62,7 @@ def upload_avatar():
             current_user.avatar = db_avatar_path
 
             # Возвращаем путь со слэшем для мгновенного отображения во фронтенде
-            return jsonify({'success': True, 'path': f"/{db_avatar_path}"})
+            return jsonify({'success': True, 'path': db_avatar_path})
 
         except Exception as e:
             # Безопасное закрытие сессии в случае непредвиденного сбоя при записи
@@ -88,7 +88,10 @@ def user():
     # 1. Расчет статистики дней подряд через Cookies
     today = datetime.date.today()
     last_visit_str = request.cookies.get(f"last_visit_{current_user.id}")
-    streak = int(request.cookies.get(f"streak_{current_user.id}", 0))
+    try:
+        streak = int(request.cookies.get(f"streak_{current_user.id}", 0))
+    except (TypeError, ValueError):
+        streak = 0
 
     if last_visit_str:
         try:
