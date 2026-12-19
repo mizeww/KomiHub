@@ -9,10 +9,9 @@ main_bp = Blueprint('main', __name__, template_folder='../templates', static_fol
 
 @main_bp.route('/')
 def index():
-    db_sess = db_session.create_session()
+    with db_session.create_session() as db_sess:
+        items = db_sess.query(UrlIndex).order_by(UrlIndex.id).all()
 
-    items = db_sess.query(UrlIndex).order_by(UrlIndex.id).all()
-
-    return render_template("index.html",
-                           title='Коми Шӧрин',
-                           items=items)
+        return render_template("index.html",
+                               title='Коми Шӧрин',
+                               items=items)

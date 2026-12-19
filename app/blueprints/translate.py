@@ -1,33 +1,36 @@
 from flask import Blueprint, render_template
+from sqlalchemy import or_
 
 from app.models import db_session
-from app.forms.translate_form import TranslateForm
 from app.models.words import Word
 
 translate_bp = Blueprint('translate', __name__, template_folder='../templates', static_folder='../static')
 
 
+def _clean_translation(value):
+    return ''.join(ch for ch in (value or '') if ch not in "[]'")
+
+
 @translate_bp.route('/translate/<word>')
 def translate(word):
-    db_sess = db_session.create_session()
-    data1 = db_sess.query(Word).filter(Word.value == word.lower()).first()
-    data2 = db_sess.query(Word).filter(Word.translate.like(f'%{word.lower()}%')).first()
+    needle = word.strip()
+    variants = {needle, needle.lower(), needle.capitalize(), needle.upper()}
 
-    res = ''
+    with db_session.create_session() as db_sess:
+        data1 = db_sess.query(Word).filter(Word.value.in_(variants)).first()
+        data2 = db_sess.query(Word).filter(
+            or_(*[Word.translate.like(f'%{variant}%') for variant in variants])
+        ).first()
 
-    if data1:
-        strdata = data1.translate
-        for i in strdata:
-            if i not in "['']":
-                res += i
-    elif data2:
-        strdata = data2.value
-        for i in strdata:
-            if i not in "['']":
-                res += i
+        res = ''
 
-    if not res:
-        res = 'Слово не найдено'
+        if data1 and data1.translate:
+            res = _clean_translation(data1.translate)
+        elif data2 and data2.value:
+            res = _clean_translation(data2.value)
+
+        if not res:
+            res = 'Слово не найдено'
 
     return render_template("translate.html",
                            word=word,

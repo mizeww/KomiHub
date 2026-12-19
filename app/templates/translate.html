@@ -3,14 +3,12 @@
 {% block content1 %}
 <div class="main-wrapper">
     <div class="centered-box">
-        <img src="/app/static/img/{{word}}.png" alt="Картинка не загрузилась((((">
+        <img src="{{ url_for('static', filename='img/' ~ word ~ '.png') }}"
+             alt="Картинка не загрузилась(((("
+             onerror="this.style.display='none'">
         <p>{{ word }}</p>
         <br>
         <p>{{ translate }}</p>
     </div>
 </div>
-
-
-
-
 {% endblock %}

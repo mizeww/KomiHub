@@ -4,7 +4,9 @@
     {% for card in word_cards %}
     <a href="/cards/view/{{ folder }}/{{ card.id }}" class="card-link text-decoration-none text-dark">
         <div class="card">
+            {% if card.image %}
             <img src="{{ card.image }}" alt="{{ card.id }}" loading="lazy">
+            {% endif %}
             <div class="card-content">
                 <h3>{{ card.word_kom }}</h3>
                 <p>{{ card.word_rus }}</p>
