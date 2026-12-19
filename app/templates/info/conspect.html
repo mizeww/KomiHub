@@ -1,187 +1,405 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="container mt-5 mb-5" style="max-width: 900px; line-height: 1.7; color: #333;">
-    <h1 class="mb-2 text-primary font-weight-bold"> Полный грамматический конспект коми языка</h1>
-    <p class="text-muted mb-5">Фундаментальное руководство по фонетике, морфологии, именному склонению и глагольной системе для самостоятельного изучения.</p>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/conspect_style.css') }}">
 
-    <!-- Содержание для быстрой навигации -->
-    <div class="card p-3 mb-5 bg-light border-0 shadow-sm">
-        <h5 class="font-weight-bold mb-3">Содержание конспекта:</h5>
-        <ul class="mb-0" style="list-style-type: none; padding-left: 0;">
-            <li><a href="#phonetics" class="text-decoration-none">1. Фонетика, графика и правила чтения</a></li>
-            <li><a href="#nouns" class="text-decoration-none">2. Морфология существительных: Система 17 падежей</a></li>
-            <li><a href="#verbs" class="text-decoration-none">3. Спряжение глаголов: Утвердительная и отрицательная формы</a></li>
-            <li><a href="#syntax" class="text-decoration-none">4. Синтаксические особенности построения предложений</a></li>
-        </ul>
+<div class="container py-5">
+    <!-- Заголовок -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-primary">Грамматический конспект коми языка</h1>
+        <p class="text-muted">Полное руководство по фонетике, морфологии, синтаксису и лексике для самостоятельного изучения.</p>
     </div>
 
-    <!-- Раздел 1: Фонетика -->
-    <section id="phonetics" class="mb-5 pt-3">
-        <h3 class="text-success font-weight-bold mb-3">1. Фонетика, графика и правила чтения</h3>
-        <p>Современный алфавит коми языка базируется на кириллической графике и состоит из 35 букв. Главное отличие от русского языка заключается в наличии двух уникальных графем: <strong>Ӧӧ</strong> и <strong>Іі</strong>.</p>
-
-        <div class="row g-4 mt-2">
-            <div class="col-md-6">
-                <div class="p-3 border rounded bg-white shadow-sm h-100">
-                    <h5 class="font-weight-bold text-primary">Специфические гласные</h5>
-                    <ul>
-                        <li><strong>Ӧ ӧ</strong> — средний гласный звук, напоминающий что-то среднее между русскими [о] и [э], либо английский нейтральный звук [ə] (как в слове <i>about</i>). Пример: <i>ӧшынь</i> (окно), <i>мӧс</i> (корова).</li>
-                        <li><strong>І і</strong> — обозначает звук [и], но в отличие от обычной буквы <b>И</b>, она <strong>не смягчает</strong> предыдущую согласную. Пример: <i>ди</i> [д'и] (остров) — мягкий «д», но <i>ді</i> [ди] (росомаха) — твердый «д».</li>
-                    </ul>
+    <!-- Навигация по группам -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body p-4">
+            <h5 class="card-title mb-3">Группы конспекта</h5>
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-4">
+                    <a href="#group-phonetics" class="group-card text-decoration-none d-block p-3 border rounded hover-shadow">
+                        <span class="badge bg-primary fs-6">1</span>
+                        <h6 class="mt-2 mb-0">Фонетика и графика</h6>
+                        <small class="text-muted">Алфавит, звуки, ударение, правила чтения</small>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <a href="#group-morphology" class="group-card text-decoration-none d-block p-3 border rounded hover-shadow">
+                        <span class="badge bg-success fs-6">2</span>
+                        <h6 class="mt-2 mb-0">Морфология</h6>
+                        <small class="text-muted">Существительные, прилагательные, глаголы, падежи</small>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <a href="#group-syntax" class="group-card text-decoration-none d-block p-3 border rounded hover-shadow">
+                        <span class="badge bg-info fs-6">3</span>
+                        <h6 class="mt-2 mb-0">Синтаксис</h6>
+                        <small class="text-muted">Порядок слов, послелоги, построение предложений</small>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <a href="#group-lexicology" class="group-card text-decoration-none d-block p-3 border rounded hover-shadow">
+                        <span class="badge bg-warning text-dark fs-6">4</span>
+                        <h6 class="mt-2 mb-0">Лексика</h6>
+                        <small class="text-muted">Местоимения, числительные, наречия, словообразование</small>
+                    </a>
                 </div>
             </div>
-            <div class="col-md-6">
-                <div class="p-3 border rounded bg-white shadow-sm h-100">
-                    <h5 class="font-weight-bold text-primary">Ударение и слогоделение</h5>
-                    <p>Ударение в коми языке является <strong>разноместным и подвижным</strong>, однако в большинстве исконных слов оно падает на <strong>первый слог</strong>. При добавлении падежных или личных суффиксов ударение может смещаться, что коренным образом меняет интонационный рисунок речи.</p>
+        </div>
+    </div>
+
+    <!-- ===== ГРУППА 1: Фонетика и графика ===== -->
+    <section id="group-phonetics" class="group-section mb-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                <h3 class="mb-0 text-primary"><span class="badge bg-primary me-2">Группа 1</span>Фонетика, графика и правила чтения</h3>
+                <a href="#top" class="btn btn-sm btn-outline-secondary">↑ К началу</a>
+            </div>
+            <div class="card-body p-4">
+                <p>Современный алфавит коми языка базируется на кириллической графике и состоит из 35 букв. Главное отличие от русского языка заключается в наличии двух уникальных графем: <strong>Ӧӧ</strong> и <strong>Іі</strong>.</p>
+
+                <div class="row g-4 mt-4">
+                    <div class="col-md-6">
+                        <div class="p-4 border rounded bg-white shadow-sm h-100">
+                            <h6 class="font-weight-bold text-primary">Специфические гласные</h6>
+                            <ul>
+                                <li><strong>Ӧ ӧ</strong> — средний гласный звук, напоминающий что-то среднее между русскими [о] и [э], либо английский нейтральный звук [ə] (как в слове <i>about</i>). Пример: <i>ӧшынь</i> (окно), <i>мӧс</i> (корова).</li>
+                                <li><strong>І і</strong> — обозначает звук [и], но в отличие от обычной буквы <b>И</b>, она <strong>не смягчает</strong> предыдущую согласную. Пример: <i>ди</i> [д'и] (остров) — мягкий «д», но <i>ді</i> [ди] (росомаха) — твердый «д».</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-4 border rounded bg-white shadow-sm h-100">
+                            <h6 class="font-weight-bold text-primary">Ударение и слогоделение</h6>
+                            <p>Ударение в коми языке является <strong>разноместным и подвижным</strong>, однако в большинстве исконных слов оно падает на <strong>первый слог</strong>. При добавлении падежных или личных суффиксов ударение может смещаться, что коренным образом меняет интонационный рисунок речи.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Раздел 2: Существительные -->
-    <section id="nouns" class="mb-5 pt-3">
-        <h3 class="text-success font-weight-bold mb-3">2. Морфология существительных: Система 17 падежей</h3>
-        <p>В коми языке отсутствует грамматическая категория рода (слова «он», «она», «оно» переводятся одинаково — <i>сийӧ</i>). Однако грамматика компенсирует это богатейшей системой склонения, насчитывающей 17 падежей. Падежи делятся на две большие группы: субъектно-объектные и пространственные (локативные).</p>
+    <!-- ===== ГРУППА 2: Морфология ===== -->
+    <section id="group-morphology" class="group-section mb-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                <h3 class="mb-0 text-success"><span class="badge bg-success me-2">Группа 2</span>Морфология</h3>
+                <a href="#top" class="btn btn-sm btn-outline-secondary">↑ К началу</a>
+            </div>
+            <div class="card-body p-4">
 
-        <h5 class="font-weight-bold mt-4 mb-3 text-secondary">Таблица основных падежей на примере слова «керка» (дом):</h5>
-        <div class="table-responsive shadow-sm">
-            <table class="table table-bordered table-striped bg-white align-middle">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Название падежа</th>
-                        <th>Вопрос</th>
-                        <th>Суффикс</th>
-                        <th>Пример формы</th>
-                        <th>Перевод</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><b>Именительный (Номинатив)</b></td>
-                        <td>Код? Мый? (Кто? Что?)</td>
-                        <td>—</td>
-                        <td><i>керка</i></td>
-                        <td>дом</td>
-                    </tr>
-                    <tr>
-                        <td><b>Родительный (Генитив)</b></td>
-                        <td>Кодлӧн? Мыйлон? (Кого? Чего?)</td>
-                        <td><span class="badge bg-primary">-лӧн</span></td>
-                        <td><i>керкалӧн</i></td>
-                        <td>дома (принадлежность)</td>
-                    </tr>
-                    <tr>
-                        <td><b>Дательный (Датив)</b></td>
-                        <td>Кодлы? Мыйлы? (Кому? Чему?)</td>
-                        <td><span class="badge bg-primary">-лы</span></td>
-                        <td><i>керкалы</i></td>
-                        <td>дому</td>
-                    </tr>
-                    <tr>
-                        <td><b>Винительный (Аккузатив)</b></td>
-                        <td>Кодӧс? Мый? (Кого? Что?)</td>
-                        <td><span class="badge bg-primary">-ӧс / —</span></td>
-                        <td><i>керкаӧс</i></td>
-                        <td>дом (вижу дом)</td>
-                    </tr>
-                    <tr>
-                        <td><b>Творительный (Инструменталис)</b></td>
-                        <td>Кодӧн? Мыйӧн? (Кем? Чем?)</td>
-                        <td><span class="badge bg-primary">-ӧн</span></td>
-                        <td><i>керкаӧн</i></td>
-                        <td>домом (при помощи дома)</td>
-                    </tr>
-                    <tr>
-                        <td><b>Соединительный (Комитатив)</b></td>
-                        <td>Кодкӧд? Мыйкӧд? (С кем? С чем?)</td>
-                        <td><span class="badge bg-primary">-кӧд</span></td>
-                        <td><i>керкакӧд</i></td>
-                        <td>с домом</td>
-                    </tr>
-                    <tr>
-                        <td><b>Местный (Инессив)</b></td>
-                        <td>Кыни? (Где? Внутри чего?)</td>
-                        <td><span class="badge bg-success">-ын</span></td>
-                        <td><i>керкаын</i></td>
-                        <td>в доме</td>
-                    </tr>
-                    <tr>
-                        <td><b>Входительный (Иллатив)</b></td>
-                        <td>Кытчӧ? (Куда? Внутрь чего?)</td>
-                        <td><span class="badge bg-success">-ӧ</span></td>
-                        <td><i>керкаӧ</i></td>
-                        <td>в дом (войти в дом)</td>
-                    </tr>
-                    <tr>
-                        <td><b>Исходный (Элатив)</b></td>
-                        <td>Кытысь? (Откуда? Изнутри чего?)</td>
-                        <td><span class="badge bg-success">-ысь</span></td>
-                        <td><i>керкаысь</i></td>
-                        <td>из дома</td>
-                    </tr>
-                    <tr>
-                        <td><b>Отдалительный (Аблатив)</b></td>
-                        <td>Кодлысь? Мыйлысь? (От кого/чего?)</td>
-                        <td><span class="badge bg-success">-лысь</span></td>
-                        <td><i>керкалысь</i></td>
-                        <td>от дома / у дома</td>
-                    </tr>
-                </tbody>
-            </table>
+                <!-- Существительные -->
+                <div class="mb-5 pt-3" id="nouns">
+                    <h4 class="text-secondary font-weight-bold mb-3">2.1 Морфология существительных: Система 17 падежей</h4>
+                    <p>В коми языке отсутствует грамматическая категория рода (слова «он», «она», «оно» переводятся одинаково — <i>сийӧ</i>). Однако грамматика компенсирует это богатейшей системой склонения, насчитывающей 17 падежей. Падежи делятся на две большие группы: субъектно-объектные и пространственные (локативные).</p>
+
+                    <h6 class="font-weight-bold text-secondary mt-4 mb-3">Таблица основных падежей на примере слова «керка» (дом):</h6>
+                    <div class="table-responsive shadow-sm">
+                        <table class="table table-bordered table-striped bg-white align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Название падежа</th>
+                                    <th>Вопрос</th>
+                                    <th>Суффикс</th>
+                                    <th>Пример формы</th>
+                                    <th>Перевод</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><b>Именительный (Номинатив)</b></td>
+                                    <td>Код? Мый? (Кто? Что?)</td>
+                                    <td>—</td>
+                                    <td><i>керка</i></td>
+                                    <td>дом</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Родительный (Генитив)</b></td>
+                                    <td>Кодлӧн? Мыйлон? (Кого? Чего?)</td>
+                                    <td><span class="badge bg-primary">-лӧн</span></td>
+                                    <td><i>керкалӧн</i></td>
+                                    <td>дома (принадлежность)</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Дательный (Датив)</b></td>
+                                    <td>Кодлы? Мыйлы? (Кому? Чему?)</td>
+                                    <td><span class="badge bg-primary">-лы</span></td>
+                                    <td><i>керкалы</i></td>
+                                    <td>дому</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Винительный (Аккузатив)</b></td>
+                                    <td>Кодӧс? Мый? (Кого? Что?)</td>
+                                    <td><span class="badge bg-primary">-ӧс / —</span></td>
+                                    <td><i>керкаӧс</i></td>
+                                    <td>дом (вижу дом)</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Творительный (Инструменталис)</b></td>
+                                    <td>Кодӧн? Мыйӧн? (Кем? Чем?)</td>
+                                    <td><span class="badge bg-primary">-ӧн</span></td>
+                                    <td><i>керкаӧн</i></td>
+                                    <td>домом (при помощи дома)</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Соединительный (Комитатив)</b></td>
+                                    <td>Кодкӧд? Мыйкӧд? (С кем? С чем?)</td>
+                                    <td><span class="badge bg-primary">-кӧд</span></td>
+                                    <td><i>керкакӧд</i></td>
+                                    <td>с домом</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Местный (Инессив)</b></td>
+                                    <td>Кыни? (Где? Внутри чего?)</td>
+                                    <td><span class="badge bg-success">-ын</span></td>
+                                    <td><i>керкаын</i></td>
+                                    <td>в доме</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Входительный (Иллатив)</b></td>
+                                    <td>Кытчӧ? (Куда? Внутрь чего?)</td>
+                                    <td><span class="badge bg-success">-ӧ</span></td>
+                                    <td><i>керкаӧ</i></td>
+                                    <td>в дом (войти в дом)</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Исходный (Элатив)</b></td>
+                                    <td>Кытысь? (Откуда? Изнутри чего?)</td>
+                                    <td><span class="badge bg-success">-ысь</span></td>
+                                    <td><i>керкаысь</i></td>
+                                    <td>из дома</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Отдалительный (Аблатив)</b></td>
+                                    <td>Кодлысь? Мыйлысь? (От кого/чего?)</td>
+                                    <td><span class="badge bg-success">-лысь</span></td>
+                                    <td><i>керкалысь</i></td>
+                                    <td>от дома / у дома</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="mt-3 text-muted small">* Примечание: Пространственные падежи (начинающиеся в таблице с Местного падежа) имеют регулярное суффиксальное выражение и присоединяются к основе слова без изменения корня.</p>
+                </div>
+
+                <!-- Глаголы -->
+                <div class="mb-5 pt-3" id="verbs">
+                    <h4 class="text-secondary font-weight-bold mb-3">2.2 Спряжение глаголов: Утвердительная и отрицательная формы</h4>
+                    <p>Глаголы в коми языке изменяются по лицам, числам и временам. Существует два типа спряжения, определяемых по гласному звуку в суффиксе инфинитива. Самая яркая черта — наличие <strong>специального отрицательного глагола</strong>, который спрягается вместо основного действия.</p>
+
+                    <h6 class="font-weight-bold text-secondary mb-3">Настоящее время (Презенс) на примере глагола «мунны» (идти):</h6>
+                    <div class="row g-4">
+                        <!-- Утверждение -->
+                        <div class="col-md-6">
+                            <div class="p-4 border rounded bg-white shadow-sm">
+                                <h6 class="font-weight-bold text-primary mb-3">Утвердительная форма</h6>
+                                <table class="table table-sm table-borderless mb-0">
+                                    <tbody>
+                                        <tr><td><b>1 л. (Я)</b></td><td><i>Ме муна</i></td><td>Я иду</td></tr>
+                                        <tr><td><b>2 л. (Ты)</b></td><td><i>Тэ мунан</i></td><td>Ты идешь</td></tr>
+                                        <tr><td><b>3 л. (Он/Она)</b></td><td><i>Сийӧ мунӧ</i></td><td>Он/Она идет</td></tr>
+                                        <tr class="border-top"><td><b>1 л. мн. (Мы)</b></td><td><i>Ми мунам</i></td><td>Мы идем</td></tr>
+                                        <tr><td><b>2 л. мн. (Вы)</b></td><td><i>Ті мунадныд</i></td><td>Вы идете</td></tr>
+                                        <tr><td><b>3 л. мн. (Они)</b></td><td><i>Ная муноны</i></td><td>Они идут</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <!-- Отрицание -->
+                        <div class="col-md-6">
+                            <div class="p-4 border rounded bg-white shadow-sm">
+                                <h6 class="font-weight-bold text-danger mb-3">Отрицательная форма</h6>
+                                <p class="small text-muted">Строится при помощи отрицательных частиц <i>ог, он, оз</i>, изменяющихся по лицам, и усеченной основы глагола:</p>
+                                <table class="table table-sm table-borderless mb-0">
+                                    <tbody>
+                                        <tr><td><b>1 л. (Я)</b></td><td><i>Ме <strong>ог</strong> мун</i></td><td>Я не иду</td></tr>
+                                        <tr><td><b>2 л. (Ты)</b></td><td><i>Тэ <strong>он</strong> мун</i></td><td>Ты не идешь</td></tr>
+                                        <tr><td><b>3 л. (Он/Она)</b></td><td><i>Сийӧ <strong>оз</strong> мун</i></td><td>Он/Она не идет</td></tr>
+                                        <tr class="border-top"><td><b>1 л. мн. (Мы)</b></td><td><i>Ми <strong>огӧ(й)</strong> мунӧй</i></td><td>Мы не идем</td></tr>
+                                        <tr><td><b>2 л. мн. (Вы)</b></td><td><i>Ті <strong>онӧ(й)</strong> мунӧй</i></td><td>Вы не идете</td></tr>
+                                        <tr><td><b>3 л. мн. (Они)</b></td><td><i>Ная <strong>оз</strong> мунны</i></td><td>Они не идут</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Прилагательные -->
+                <div class="mb-5 pt-3" id="adjectives">
+                    <h4 class="text-secondary font-weight-bold mb-3">2.3 Прилагательные: склонение и сравнительная степень</h4>
+                    <p>Прилагательные в коми языке согласуются с существительным в падеже, числе и (в некоторых формах) вроде. Они ставятся перед существительным.</p>
+                    <div class="row g-4 mt-3">
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded bg-white shadow-sm">
+                                <h6 class="font-weight-bold text-primary">Степени сравнения</h6>
+                                <ul class="list-unstyled">
+                                    <li><strong>Положительная:</strong> <i>ыджыд</i> — большой</li>
+                                    <li><strong>Сравнительная:</strong> <i>ыджыдтшӧ</i> — больше (суффикс -тшӧ)</li>
+                                    <li><strong>Превосходная:</strong> <i>ыджыдтшӧй</i> — самый большой (суффикс -тшӧй)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded bg-white shadow-sm">
+                                <h6 class="font-weight-bold text-primary">Примеры в контексте</h6>
+                                <ul class="list-unstyled">
+                                    <li><i>ыджыд кыв</i> — большая рука</li>
+                                    <li><i>бур морт</i> — хороший человек</li>
+                                    <li><i>выль лун</i> — новый день</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
-        <p class="mt-3 text-muted small">* Примечание: Пространственные падежи (начинающиеся в таблице с Местного падежа) имеют регулярное суффиксальное выражение и присоединяются к основе слова без изменения корня.</p>
     </section>
 
-    <!-- Раздел 3: Глаголы -->
-    <section id="verbs" class="mb-5 pt-3">
-        <h3 class="text-success font-weight-bold mb-3">3. Спряжение глаголов: Утвердительная и отрицательная формы</h3>
-        <p>Глаголы в коми языке изменяются по лицам, числам и временам. Существует два типа спряжения, определяемых по гласному звуку в суффиксе инфинитива. Самая яркая черта — наличие <strong>специального отрицательного глагола</strong>, который спрягается вместо основного действия.</p>
+    <!-- ===== ГРУППА 3: Синтаксис ===== -->
+    <section id="group-syntax" class="group-section mb-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                <h3 class="mb-0 text-info"><span class="badge bg-info me-2">Группа 3</span>Синтаксис</h3>
+                <a href="#top" class="btn btn-sm btn-outline-secondary">↑ К началу</a>
+            </div>
+            <div class="card-body p-4">
+                <h3 class="text-success font-weight-bold mb-3">4. Синтаксические особенности построения предложений</h3>
+                <div class="p-4 bg-light rounded shadow-sm border-start border-primary border-4">
+                    <p class="mb-2">Базовый порядок слов в простом утвердительном предложении подчиняется структуре <strong>SVO (Субъект — Глагол — Объект)</strong>, однако благодаря развитой системе падежей порядок слов может становиться свободным для логического выделения интонацией определенных членов предложения.</p>
+                    <p class="mb-0"><strong>Важное правило послелогов:</strong> В коми языке практически отсутствуют предлоги. Отношения между объектами выражаются через <i>послелоги</i>, которые ставятся <strong>после</strong> существительного. Например: <i>пызан вылын</i> — на столе (буквально: «стол на-поверхности»), <i>керка дорын</i> — у дома (буквально: «дом у-края»).</p>
+                </div>
 
-        <h5 class="font-weight-bold text-secondary mb-3">Настоящее время (Презенс) на примере глагола «мунны» (идти):</h5>
-        <div class="row g-4">
-            <!-- Утверждение -->
-            <div class="col-md-6">
-                <div class="p-3 border rounded bg-white shadow-sm">
-                    <h6 class="font-weight-bold text-primary mb-3">Утвердительная форма</h6>
-                    <table class="table table-sm table-borderless mb-0">
+                <div class="mt-4">
+                    <h6 class="font-weight-bold text-secondary mb-3">Основные послелоги</h6>
+                    <table class="table table-bordered bg-white">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Послелог</th>
+                                <th>Значение</th>
+                                <th>Пример</th>
+                                <th>Перевод</th>
+                            </tr>
+                        </thead>
                         <tbody>
-                            <tr><td><b>1 л. (Я)</b></td><td><i>Ме муна</i></td><td>Я иду</td></tr>
-                            <tr><td><b>2 л. (Ты)</b></td><td><i>Тэ мунан</i></td><td>Ты идешь</td></tr>
-                            <tr><td><b>3 л. (Он/Она)</b></td><td><i>Сийӧ мунӧ</i></td><td>Он/Она идет</td></tr>
-                            <tr class="border-top"><td><b>1 л. мн. (Мы)</b></td><td><i>Ми мунам</i></td><td>Мы идем</td></tr>
-                            <tr><td><b>2 л. мн. (Вы)</b></td><td><i>Ті мунадныд</i></td><td>Вы идете</td></tr>
-                            <tr><td><b>3 л. мн. (Они)</b></td><td><i>Ная муноны</i></td><td>Они идут</td></tr>
+                            <tr><td><i>вылын</i></td><td>на (поверхности)</td><td><i>пызан вылын</i></td><td>на столе</td></tr>
+                            <tr><td><i>дорын</i></td><td>у (возле)</td><td><i>керка дорын</i></td><td>у дома</td></tr>
+                            <tr><td><i>öгыртчӧ</i></td><td>около</td><td><i>вӧр öгыртчӧ</i></td><td>около реки</td></tr>
+                            <tr><td><i>чизь</i></td><td>среди</td><td><i>ödur чизь</i></td><td>среди леса</td></tr>
+                            <tr><td><i>вöль</i></td><td>внутри</td><td><i>отчӧ вöль</i></td><td>внутри избы</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
-            <!-- Отрицание -->
-            <div class="col-md-6">
-                <div class="p-3 border rounded bg-white shadow-sm">
-                    <h6 class="font-weight-bold text-danger mb-3">Отрицательная форма</h6>
-                    <p class="small text-muted">Строится при помощи отрицательных частиц <i>ог, он, оз</i>, изменяющихся по лицам, и усеченной основы глагола:</p>
-                    <table class="table table-sm table-borderless mb-0">
-                        <tbody>
-                            <tr><td><b>1 л. (Я)</b></td><td><i>Ме <strong>ог</strong> мун</i></td><td>Я не иду</td></tr>
-                            <tr><td><b>2 л. (Ты)</b></td><td><i>Тэ <strong>он</strong> мун</i></td><td>Ты не идешь</td></tr>
-                            <tr><td><b>3 л. (Он/Она)</b></td><td><i>Сийӧ <strong>оз</strong> мун</i></td><td>Он/Она не идет</td></tr>
-                            <tr class="border-top"><td><b>1 л. мн. (Мы)</b></td><td><i>Ми <strong>огӧ(й)</strong> мунӧй</i></td><td>Мы не идем</td></tr>
-                            <tr><td><b>2 л. мн. (Вы)</b></td><td><i>Ті <strong>онӧ(й)</strong> мунӧй</i></td><td>Вы не идете</td></tr>
-                            <tr><td><b>3 л. мн. (Они)</b></td><td><i>Ная <strong>оз</strong> мунны</i></td><td>Они не идут</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
         </div>
     </section>
 
-    <!-- Раздел 4: Синтаксис -->
-    <section id="syntax" class="mb-5 pt-3">
-        <h3 class="text-success font-weight-bold mb-3">4. Синтаксические особенности построения предложений</h3>
-        <div class="p-4 bg-light rounded shadow-sm border-start border-primary border-4">
-            <p class="mb-2">Базовый порядок слов в простом утвердительном предложении подчиняется структуре <strong>SVO (Субъект — Глагол — Объект)</strong>, однако благодаря развитой системе падежей порядок слов может становиться свободным для логического выделения интонацией определенных членов предложения.</p>
-            <p class="mb-0"><strong>Важное правило послелогов:</strong> В коми языке практически отсутствуют предлоги. Отношения между объектами выражаются через <i>послелоги</i>, которые ставятся <strong>после</strong> существительного. Например: <i>пызан вылын</i> — на столе (буквально: «стол на-поверхности»), <i>керка дорын</i> — у дома (буквально: «дом у-края»).</p>
+    <!-- ===== ГРУППА 4: Лексика ===== -->
+    <section id="group-lexicology" class="group-section mb-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                <h3 class="mb-0 text-warning"><span class="badge bg-warning text-dark me-2">Группа 4</span>Лексика</h3>
+                <a href="#top" class="btn btn-sm btn-outline-secondary">↑ К началу</a>
+            </div>
+            <div class="card-body p-4">
+
+                <!-- Местоимения -->
+                <div class="mb-5 pt-3" id="pronouns">
+                    <h4 class="text-secondary font-weight-bold mb-3">4.1 Местоимения</h4>
+                    <p>Местоимения в коми языке указывают на лицо, вещь или качество, не называя их напрямую. Они склоняются по падежам как существительные.</p>
+                    <table class="table table-bordered bg-white table-sm">
+                        <thead class="table-light">
+                            <tr><th>Личное местоимение</th><th>Перевод</th><th>Родительный падеж</th><th>Дательный падеж</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><i>ми</i></td><td>я</td><td><i>мийи</i></td><td><i>милы</i></td></tr>
+                            <tr><td><i>ты</i></td><td>ты</td><td><i>тийи</i></td><td><i>тылы</i></td></tr>
+                            <tr><td><i>сийӧ</i></td><td>он / она / оно</td><td><i>сийыс</i></td><td><i>сиылӧ</i></td></tr>
+                            <tr><td><i>ми</i> (мн.)</td><td>мы</td><td><i>миян</i></td><td><i>милы</i></td></tr>
+                            <tr><td><i>ти</i> (мн.)</td><td>вы</td><td><i>тиян</i></td><td><i>тылы</i></td></tr>
+                            <tr><td><i>ная</i> (мн.)</td><td>они</td><td><i>наяс</i></td><td><i>наялы</i></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Числительные -->
+                <div class="mb-5 pt-3" id="numerals">
+                    <h4 class="text-secondary font-weight-bold mb-3">4.2 Числительные</h4>
+                    <p>Коми числительные имеют десятичную систему с особыми значениями для чисел от 1 до 10 и составными формами для больших чисел.</p>
+                    <div class="row g-3">
+                        <div class="col-md-3"><span class="badge bg-light text-dark border">1 — кык</span></div>
+                        <div class="col-md-3"><span class="badge bg-light text-dark border">2 — кыв</span></div>
+                        <div class="col-md-3"><span class="badge bg-light text-dark border">3 — куим</span></div>
+                        <div class="col-md-3"><span class="badge bg-light text-dark border">4 — ню</span></div>
+                        <div class="col-md-3"><span class="badge bg-light text-dark border">5 — віт</span></div>
+                        <div class="col-md-3"><span class="badge bg-light text-dark border">6 — кызы</span></div>
+                        <div class="col-md-3"><span class="badge bg-light text-dark border">7 — сизи</span></div>
+                        <div class="col-md-3"><span class="badge bg-light text-dark border">8 — кыксат</span></div>
+                        <div class="col-md-3"><span class="badge bg-light text-dark border">9 — иньк</span></div>
+                        <div class="col-md-3"><span class="badge bg-light text-dark border">10 — вӧт</span></div>
+                        <div class="col-md-3"><span class="badge bg-light text-dark border">20 — куим вӧт</span></div>
+                        <div class="col-md-3"><span class="badge bg-light text-dark border">100 — кык сöt</span></div>
+                    </div>
+                </div>
+
+                <!-- Наречия -->
+                <div class="mb-5 pt-3" id="adverbs">
+                    <h4 class="text-secondary font-weight-bold mb-3">4.3 Наречия</h4>
+                    <p>Наречия указывают на признак действия, время, место или способы. Многие наречия образуются от существительных с помощью суффиксов.</p>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded bg-white shadow-sm">
+                                <h6 class="font-weight-bold text-primary">Время</h6>
+                                <ul class="list-unstyled small">
+                                    <li><i>кыр</i> — когда</li>
+                                    <li><i>ынъя</i> — сейчас</li>
+                                    <li><i>ös</i> — сегодня</li>
+                                    <li><i>ösyd</i> — завтра</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded bg-white shadow-sm">
+                                <h6 class="font-weight-bold text-primary">Место</h6>
+                                <ul class="list-unstyled small">
+                                    <li><i>кыт</i> — где</li>
+                                    <li><i>кытчӧ</i> — куда</li>
+                                    <li><i>кытӧсь</i> — откуда</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded bg-white shadow-sm">
+                                <h6 class="font-weight-bold text-primary">Способ</h6>
+                                <ul class="list-unstyled small">
+                                    <li><i>кыдзи</i> — как</li>
+                                    <li><i>бурö</i> — хорошо</li>
+                                    <li><i>вольса</i> — плохо</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Словообразование -->
+                <div class="mb-5 pt-3" id="wordformation">
+                    <h4 class="text-secondary font-weight-bold mb-3">4.4 Словообразование</h4>
+                    <p>В коми языке существуют продуктивные суффиксы для образования существительных, прилагательных и глаголов:</p>
+                    <div class="table-responsive">
+                        <table class="table table-bordered bg-white">
+                            <thead class="table-light">
+                                <tr><th>Суффикс</th><th>Значение</th><th>Пример</th><th>Перевод</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><i>-вны</i></td><td>наречие способа действия</td><td><i>бурö</i> → <i>бурöвны</i></td><td>хорошо → хорошо (делать)</td></tr>
+                                <tr><td><i>-лысь</i></td><td>падеж исхода</td><td><i>керка</i> → <i>керкалысь</i></td><td>дом → от дома</td></tr>
+                                <tr><td><i>-тшӧ</i></td><td>сравнительная степень прил.</td><td><i>ыджыд</i> → <i>ыджыдтшӧ</i></td><td>большой → больше</td></tr>
+                                <tr><td><i>-шка</i></td><td>уменьшительно-ласкательное</td><td><i>морт</i> → <i>мортьшка</i></td><td>человек → человечек</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
 
@@ -190,4 +408,20 @@
         <a href="javascript:history.back()" class="btn btn-primary btn-lg px-4">Назад к меню</a>
     </div>
 </div>
+
+<script>
+// Плавный переход к группе при клике на карту навигации
+document.querySelectorAll('.group-card').forEach(card => {
+    card.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href && href.startsWith('#')) {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+    });
+});
+</script>
 {% endblock %}

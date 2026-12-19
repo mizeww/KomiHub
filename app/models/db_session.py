@@ -38,14 +38,20 @@ def global_init(db_file):
     from . import __all_models
     SqlAlchemyBase.metadata.create_all(engine)
 
-    # Совместимость со старыми базами: в таблице word может отсутствовать
-    # колонка image_url, добавленная в модель позже.
+    # Совместимость со старыми базами: добавляем новые колонки, если их нет.
     inspector = sa.inspect(engine)
-    if 'word' in inspector.get_table_names():
-        columns = {column['name'] for column in inspector.get_columns('word')}
-        if 'image_url' not in columns:
-            with engine.begin() as connection:
-                connection.execute(sa.text('ALTER TABLE word ADD COLUMN image_url VARCHAR'))
+    for table, columns in (
+        ('word', {'part_of_speech', 'audio_url', 'created_date'}),
+    ):
+        if table in inspector.get_table_names():
+            existing = {column['name'] for column in inspector.get_columns(table)}
+            missing = columns - existing
+            if missing:
+                with engine.begin() as connection:
+                    for col in missing:
+                        connection.execute(
+                            sa.text(f'ALTER TABLE {table} ADD COLUMN {col} VARCHAR')
+                        )
 
 
 def create_session() -> orm.Session:

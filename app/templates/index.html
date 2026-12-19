@@ -22,10 +22,10 @@
             <a href="/cards">Карточки</a>
         </nav>
 
-        <form id="translateForm" class="search-container">
-        {{ TranslateForm.hidden_tag() }}
-        {{ TranslateForm.word(id="wordInput", class="search-input") }}
-        {{ TranslateForm.submit(class="search-button") }}
+        <form id="translateForm" class="search-container d-flex align-items-center gap-2">
+            {{ TranslateForm.hidden_tag() }}
+            {{ TranslateForm.word(id="wordInput", class="search-input form-control", placeholder="Перевод слова или фразы…") }}
+            {{ TranslateForm.submit(class="search-button btn btn-outline-primary", type="submit") }}
         </form>
 
         <div class="auth-block">

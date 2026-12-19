@@ -186,21 +186,34 @@ def view_single_card(folder, card_id):
                 except sqlalchemy.exc.IntegrityError:
                     db_sess.rollback()  # Защита от случайных дубликатов при обновлении страницы
 
-        if folder == 'words':
-            value = card.value
-            translate = ''.join(ch for ch in (card.translate or '') if ch not in "[]'")
-            image_url = card.image_url if card.image_url and card.image_url != 'None' else None
-        else:
-            value = card.value
-            translate = card.translate
-            image_url = url_for('static', filename=f'img/cards/{folder}/{card.id}.jpg')
+        # Собираем все поля карточки для шаблона
+        value = card.value
+        part_of_speech = getattr(card, 'part_of_speech', None) or ''
+        suffix = getattr(card, 'suffix', None) or ''
+        translations = getattr(card, 'translations', None) or []
+        examples = getattr(card, 'examples', None) or []
+        image_url = getattr(card, 'image_url', None) or ''
+        audio_url = getattr(card, 'audio_url', None) or ''
+
+        # Если нет картинки из БД, пробуем статическую по пути папки
+        if not image_url or image_url == 'None':
+            static_path = f'img/cards/{folder}/{card.id}.jpg'
+            image_url = url_for('static', filename=static_path)
+
+        # Для обратной совместимости с шаблоном
+        translate = ', '.join(translations) if translations else (card.translate or '')
 
         return render_template("single_card.html",
                                card=card,
                                folder=folder,
                                value=value,
+                               part_of_speech=part_of_speech,
+                               suffix=suffix,
+                               translations=translations,
+                               examples=examples,
                                translate=translate,
-                               image_url=image_url)
+                               image_url=image_url,
+                               audio=audio_url)
 
 
 @cards_bp.route("/track_view/<folder>/<int:card_id>", methods=['POST'])

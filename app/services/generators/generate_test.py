@@ -1,14 +1,20 @@
 from random import sample
-import re
 
 from sqlalchemy.orm import Session
+
 from app.models.words import Word
 from app.models.most_used_words.nouns import Noun
 from app.services.generators.basic_classes import Card
+from app.services.translate_service import parse_list_field, split_komi_variants
 
 
-def _extract_komi_words(translate):
-    return re.findall(r'[^\[\]\,\']+', translate or '', re.IGNORECASE)
+def _komi_field(translate: str | None, fallback: str) -> str:
+    """Собирает все komi-варианты перевода через '; ', очищенные от нумерации."""
+    items = parse_list_field(translate or '')
+    variants: list[str] = []
+    for item in items:
+        variants.extend(split_komi_variants(item))
+    return '; '.join(variants) if variants else fallback
 
 
 def generate_trainer_test(db_sess: Session, n=20):
@@ -23,13 +29,12 @@ def generate_trainer_test(db_sess: Session, n=20):
         if parse is None:
             continue
 
-        list_kom_words = _extract_komi_words(parse.translate)
-        word_kom = list_kom_words[0].strip() if list_kom_words else parse.value
+        word_kom = _komi_field(parse.translate, parse.value)
 
         card = Card(word_kom=word_kom,
                     word_rus=parse.value,
-                    suffix=parse.suffix,
-                    examples=parse.example,
+                    suffix=parse.suffix or '',
+                    examples=parse.example or '',
                     id=word_id)
 
         yield card
@@ -47,8 +52,7 @@ def generate_trainer_test_nouns(db_sess: Session, n=20):
         if parse is None:
             continue
 
-        list_kom_words = _extract_komi_words(parse.translate)
-        word_kom = list_kom_words[0].strip() if list_kom_words else parse.value
+        word_kom = _komi_field(parse.translate, parse.value)
 
         card = Card(word_kom=word_kom,
                     word_rus=parse.value,
